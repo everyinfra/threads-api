@@ -4,7 +4,7 @@
 
 ## English
 
-This repo reads public Threads data with Python or curl. You can search posts by keyword, read a single post and its replies, and look up an account's profile and posts. You need one EveryInfra API key. You do not need a Threads account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 to $0.78 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Threads API has 25 capabilities, all listed on the platform page: <https://everyinfra.com/en/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+This repo reads public Threads data with Python or curl. You can search posts by keyword, read a single post and its replies, and look up an account's profile and posts. You need one EveryInfra API key. You do not need a Threads account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 to $0.78 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Threads API has 25 capabilities, all listed on the platform page: <https://everyinfra.com/en/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -24,7 +24,7 @@ python main.py posts <username> --out user_posts.csv
 - For `user` and `posts`, pass the `author_username` from a `search` result, with or without the @. Do not pass the full profile link.
 - Without `--out`, the command prints the first 3 rows as JSON. With `--out`, it saves a .csv or .json file. The CSV has a BOM, so Excel opens it without garbled text.
 - `--pages N` follows `next_page_token` for N pages. Each page counts as one call.
-- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api#quickstart>
+- Register at everyinfra.com, then create the API key in the console. Steps: <https://everyinfra.com/en/docs?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_quickstart#quickstart>
 
 ### curl
 
@@ -62,7 +62,7 @@ Cursor and other clients that read `mcp.json` ([examples/mcp.json](examples/mcp.
 }
 ```
 
-Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a URL. Enter <https://api.everyinfra.com/mcp/all>, sign in to EveryInfra when asked, and allow access. You do not need to enter a key. Full steps: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_mcp>
 
 ### Price
 
@@ -76,8 +76,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 
 - Billing is per call, about $0.00056 to $0.00078 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
 - Each page fetched with `--pages` counts as one call.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
-- Prices for the other 20 Threads capabilities are on the platform page: <https://everyinfra.com/en/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_pricing>
+- Prices for the other 20 Threads capabilities are on the platform page: <https://everyinfra.com/en/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_pricing>
 
 ### Fields
 
@@ -135,7 +135,7 @@ These are the fields that the 5 capabilities returned in our test. Each meaning 
 | `image_urls` | Array of image links in the platform's display order; absent when there are no images. |
 | `share_count` | Shares. null means not disclosed, not 0. |
 
-All parameters and fields: <https://everyinfra.com/en/threads-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+All parameters and fields: <https://everyinfra.com/en/threads-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_fields_search>
 
 #### `post_detail` (post details)
 
@@ -176,7 +176,7 @@ All parameters and fields: <https://everyinfra.com/en/threads-api/search?utm_sou
 | `is_paid_partnership` | Whether the post is labeled as a paid partnership. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/threads-api/post_detail?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+All parameters and fields: <https://everyinfra.com/en/threads-api/post_detail?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_fields_post_detail>
 
 #### `comments` (comments)
 
@@ -219,7 +219,7 @@ All parameters and fields: <https://everyinfra.com/en/threads-api/post_detail?ut
 | `reply_to_url` | Link to the post being replied to. |
 | `reply_to` | Username of the person being replied to. |
 
-All parameters and fields: <https://everyinfra.com/en/threads-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+All parameters and fields: <https://everyinfra.com/en/threads-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_fields_comments>
 
 #### `profile` (profile or object details)
 
@@ -245,7 +245,7 @@ All parameters and fields: <https://everyinfra.com/en/threads-api/comments?utm_s
 | `bio_links_detail` | All links attached in the bio section, each with url, title (link title; only some have it) and is_verified (whether ownership has been verified). |
 | `topics_detail` | Topics attached to the profile, each with id, name, display_name and is_community. |
 
-All parameters and fields: <https://everyinfra.com/en/threads-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+All parameters and fields: <https://everyinfra.com/en/threads-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_fields_profile>
 
 #### `user_posts` (user content)
 
@@ -288,7 +288,7 @@ All parameters and fields: <https://everyinfra.com/en/threads-api/profile?utm_so
 | `is_paid_partnership` | Whether the post is labeled as a paid partnership. |
 | `platform` | Source platform identifier, the same as platform in the request (for example xiaohongshu, tiktok). |
 
-All parameters and fields: <https://everyinfra.com/en/threads-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+All parameters and fields: <https://everyinfra.com/en/threads-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_fields_user_posts>
 
 ### FAQ
 
@@ -298,11 +298,11 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. When `urls` holds several links, each link counts as one call. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. When `urls` holds several links, each link counts as one call. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_faq>
 
 **Can I connect the Threads API to Claude or Cursor?**
 
-Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>. An agent can then search Threads content, read comments, and look up accounts by itself.
+Yes. The remote MCP URL is <https://api.everyinfra.com/mcp>. Add the `Authorization: Bearer` header with your API key. You install no local program. Setup for Claude, Cursor, ChatGPT, and Claude Code: <https://everyinfra.com/en/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_faq>. An agent can then search Threads content, read comments, and look up accounts by itself.
 
 **What legal points apply when I use Threads data?**
 
@@ -338,7 +338,7 @@ The EveryInfra Threads API has 25 capabilities:
 - profiles in bulk
 - posts in bulk
 
-Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+Parameters and return fields for each capability are on the platform page: <https://everyinfra.com/en/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_faq>
 
 ### Tested
 
@@ -354,7 +354,7 @@ Before release, we ran the 5 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Threads 公开数据：按关键词搜帖子，读单条帖子和回复，查账号资料和他发布的帖子。只需一把 EveryInfra API Key，不用 Threads 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56 到 $0.78，失败和空结果不收费。Threads 共 25 个能力：<https://everyinfra.com/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+本仓库用 Python 或 curl 读 Threads 公开数据：按关键词搜帖子，读单条帖子和回复，查账号资料和他发布的帖子。只需一把 EveryInfra API Key，不用 Threads 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56 到 $0.78，失败和空结果不收费。Threads 共 25 个能力：<https://everyinfra.com/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -374,7 +374,7 @@ python main.py posts <username> --out user_posts.csv
 - `user` 和 `posts` 传 `search` 结果里的 `author_username`，带不带 @ 都行；不要传完整主页链接。
 - 不加 `--out` 时打印前 3 条 JSON；加 `--out` 存成 .csv 或 .json。CSV 带 BOM，Excel 直接打开不乱码。
 - `--pages N` 按 `next_page_token` 翻页，每翻一页算一次调用。
-- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api#quickstart>
+- API Key 在 everyinfra.com 注册后到控制台创建，步骤见 <https://everyinfra.com/docs?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_quickstart#quickstart>
 
 ### 用 curl 调
 
@@ -412,7 +412,7 @@ Cursor 等读 `mcp.json` 的客户端（[examples/mcp.json](examples/mcp.json)�
 }
 ```
 
-Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：填 <https://api.everyinfra.com/mcp/all>，连接时登录 EveryInfra 并允许，不用填 Key。完整步骤见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_mcp>
 
 ### 价格
 
@@ -426,8 +426,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 - 按调用次数计费，每次约 $0.00056 到 $0.00078；失败、空结果、参数错误和鉴权失败都不收费。
 - `--pages` 翻的每一页算一次调用。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
-- Threads 其他 20 个能力的单价见平台页 <https://everyinfra.com/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_pricing>
+- Threads 其他 20 个能力的单价见平台页 <https://everyinfra.com/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_pricing>
 
 ### 返回字段
 
@@ -485,7 +485,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `image_urls` | 帖子的全部图片地址。 |
 | `share_count` | 分享/转发数。 |
 
-完整参数和字段：<https://everyinfra.com/threads-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+完整参数和字段：<https://everyinfra.com/threads-api/search?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_fields_search>
 
 #### `post_detail`（内容详情）
 
@@ -526,7 +526,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `is_paid_partnership` | 是否标注为付费合作内容。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/threads-api/post_detail?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+完整参数和字段：<https://everyinfra.com/threads-api/post_detail?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_fields_post_detail>
 
 #### `comments`（评论）
 
@@ -569,7 +569,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `reply_to_url` | 被回复那条的链接。 |
 | `reply_to` | 被回复的那个人的用户名。 |
 
-完整参数和字段：<https://everyinfra.com/threads-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+完整参数和字段：<https://everyinfra.com/threads-api/comments?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_fields_comments>
 
 #### `profile`（主页或对象详情）
 
@@ -595,7 +595,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `bio_links_detail` | 简介区挂的全部链接，每项 url、title（链接标题，有的才带）、is_verified（是否验证过归属）。 |
 | `topics_detail` | 主页上挂的话题，每项 id、name、display_name、is_community。 |
 
-完整参数和字段：<https://everyinfra.com/threads-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+完整参数和字段：<https://everyinfra.com/threads-api/profile?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_fields_profile>
 
 #### `user_posts`（用户内容）
 
@@ -638,7 +638,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | `is_paid_partnership` | 是否标注为付费合作内容。 |
 | `platform` | 数据来源平台标识，与请求里的 platform 一致（如 xiaohongshu、tiktok）。 |
 
-完整参数和字段：<https://everyinfra.com/threads-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+完整参数和字段：<https://everyinfra.com/threads-api/user_posts?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_fields_user_posts>
 
 ### 常见问题
 
@@ -648,11 +648,11 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费；`urls` 传多个链接时每个算一次。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费；`urls` 传多个链接时每个算一次。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_faq>
 
 **能把 Threads 接口接进 Claude、Cursor 吗？**
 
-能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>。Agent 能自己搜 Threads 内容、读评论、查账号。
+能，远程 MCP 地址是 <https://api.everyinfra.com/mcp>，请求头加 `Authorization: Bearer` 和 API Key，不用装本地程序。Claude、Cursor、ChatGPT、Claude Code 配置见 <https://everyinfra.com/mcp-server?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_faq>。Agent 能自己搜 Threads 内容、读评论、查账号。
 
 **用 Threads 数据要注意哪些合规问题？**
 
@@ -660,7 +660,7 @@ EveryInfra 服务条款要求你自行确保数据用法符合适用法律和相
 
 **可以拿到 Threads 的哪些数据？**
 
-Threads 有 25 个能力：关键词搜索、主页或对象详情、用户内容、内容详情、评论、账号发现、粉丝数量、账号发的回复、带图片或视频的帖子、账号转发的帖子、推荐流、串帖、话题下的帖子、地点下的帖子、趋势下的帖子、粉丝列表、关注列表、推荐账号、帖子互动名单、热门话题、社区列表、互动率统计、搜索联想词、批量查账号、批量查帖子。每个能力的参数和返回字段见平台页 <https://everyinfra.com/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api>
+Threads 有 25 个能力：关键词搜索、主页或对象详情、用户内容、内容详情、评论、账号发现、粉丝数量、账号发的回复、带图片或视频的帖子、账号转发的帖子、推荐流、串帖、话题下的帖子、地点下的帖子、趋势下的帖子、粉丝列表、关注列表、推荐账号、帖子互动名单、热门话题、社区列表、互动率统计、搜索联想词、批量查账号、批量查帖子。每个能力的参数和返回字段见平台页 <https://everyinfra.com/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_faq>
 
 ### 实测记录
 
