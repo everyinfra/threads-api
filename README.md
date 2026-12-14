@@ -1,10 +1,14 @@
 # Threads API
 
+> **This repo has moved to [instagram-api/threads](https://github.com/everyinfra/instagram-api/tree/main/threads).** It is archived and no longer updated.
+>
+> **已并入 [instagram-api/threads](https://github.com/everyinfra/instagram-api/tree/main/threads)**，这个仓不再更新。
+
 [English](#english) · [中文](#中文)
 
 ## English
 
-This repo reads public Threads data with Python or curl. You can search posts by keyword, read a single post and its replies, and look up an account's profile and posts. You need one EveryInfra API key. You do not need a Threads account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 to $0.78 per 1,000 calls. Failed calls and empty results are not charged. The EveryInfra Threads API has 25 capabilities, all listed on the platform page: <https://everyinfra.com/en/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_intro>
+This repo reads public Threads data with Python or curl. You can search posts by keyword, read a single post and its replies, and look up an account's profile and posts. You need one EveryInfra API key. You do not need a Threads account or cookie. The same API also works as an MCP tool in Claude and Cursor. Billing is per call: these 5 capabilities cost $0.56 to $0.78 per 1,000 calls. Failed calls are not charged. The EveryInfra Threads API has 25 capabilities, all listed on the platform page: <https://everyinfra.com/en/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_intro>
 
 ### Quick start
 
@@ -74,9 +78,8 @@ Custom connectors in Claude on the web and desktop, and ChatGPT, accept only a U
 | `profile` | $0.56 |
 | `user_posts` | $0.56 |
 
-- Billing is per call, about $0.00056 to $0.00078 each. Failed calls, empty results, parameter errors, and authentication failures are not charged.
+- Billing is per call, about $0.00056 to $0.00078 each. Failed calls, parameter errors, and authentication failures are not charged.
 - Each page fetched with `--pages` counts as one call.
-- A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_pricing>
 - Prices for the other 20 Threads capabilities are on the platform page: <https://everyinfra.com/en/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_pricing>
 
 ### Fields
@@ -298,7 +301,7 @@ No. Send the `Authorization: Bearer` header with your API key. The request body 
 
 **How much does it cost? Are failed calls charged? Is there a free allowance?**
 
-Billing is per call, from $0.56 per 1,000 calls. Failed calls, empty results, parameter errors, and authentication failures are not charged. When `urls` holds several links, each link counts as one call. A new account gets a $1 trial allowance, valid for 24 hours. No credit card is needed. How to claim it: <https://everyinfra.com/en/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=en_faq>
+Billing is per call, from $0.56 per 1,000 calls. Failed calls, parameter errors, and authentication failures are not charged. When `urls` holds several links, each link counts as one call.
 
 **Can I connect the Threads API to Claude or Cursor?**
 
@@ -354,7 +357,7 @@ Before release, we ran the 5 commands in Quick start against the live API with t
 
 ## 中文
 
-本仓库用 Python 或 curl 读 Threads 公开数据：按关键词搜帖子，读单条帖子和回复，查账号资料和他发布的帖子。只需一把 EveryInfra API Key，不用 Threads 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56 到 $0.78，失败和空结果不收费。Threads 共 25 个能力：<https://everyinfra.com/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_intro>
+本仓库用 Python 或 curl 读 Threads 公开数据：按关键词搜帖子，读单条帖子和回复，查账号资料和他发布的帖子。只需一把 EveryInfra API Key，不用 Threads 账号和 Cookie，也能作为 MCP 工具接进 Claude、Cursor。按调用次数计费，这 5 个能力每千次 $0.56 到 $0.78，失败不收费。Threads 共 25 个能力：<https://everyinfra.com/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_intro>
 
 ### 快速开始
 
@@ -424,9 +427,8 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 | 主页或对象详情 | `profile` | $0.56 |
 | 用户内容 | `user_posts` | $0.56 |
 
-- 按调用次数计费，每次约 $0.00056 到 $0.00078；失败、空结果、参数错误和鉴权失败都不收费。
+- 按调用次数计费，每次约 $0.00056 到 $0.00078；失败、参数错误和鉴权失败都不收费。
 - `--pages` 翻的每一页算一次调用。
-- 新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_pricing>
 - Threads 其他 20 个能力的单价见平台页 <https://everyinfra.com/threads-api?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_pricing>
 
 ### 返回字段
@@ -648,7 +650,7 @@ Claude 网页版和桌面版的自定义连接器、ChatGPT 只能填网址：�
 
 **怎么收费？失败了收不收钱？有免费额度吗？**
 
-按调用次数计费，每千次 $0.56 起。失败、空结果、参数错误和鉴权失败都不收费；`urls` 传多个链接时每个算一次。新账号有 $1 试用额度，24 小时内有效，不用信用卡，领取方式见定价页 <https://everyinfra.com/pricing?utm_source=github&utm_medium=example_repo&utm_campaign=threads-api&utm_content=zh_faq>
+按调用次数计费，每千次 $0.56 起。失败、参数错误和鉴权失败都不收费；`urls` 传多个链接时每个算一次。
 
 **能把 Threads 接口接进 Claude、Cursor 吗？**
 
